@@ -15,7 +15,7 @@ import { PARENTS } from "@/lib/data";
 import { fullMonth, isFinished, type DemoAction, type DemoState } from "@/lib/demo-state";
 import { rupees } from "@/lib/format";
 import { WEEKS } from "@/lib/plan";
-import { SEED } from "@/lib/random";
+import { CHART_SEED } from "@/lib/random";
 import { RUN_COUNT, SLIDER_VALUES, describeLead, type RunSummary } from "@/lib/runs";
 import { simulate, type RunResult } from "@/lib/simulate";
 import { learningLine } from "@/lib/story";
@@ -54,7 +54,7 @@ export function Results({ state, dispatch }: { state: DemoState; dispatch: Dispa
     [week, history, settings, edits, paidInCash, decisions],
   );
   const shown = useMemo(
-    () => (isWhatIf ? simulate(PARENTS, policies, assumptions, SEED) : run),
+    () => (isWhatIf ? simulate(PARENTS, policies, assumptions, CHART_SEED) : run),
     [isWhatIf, policies, assumptions, run],
   );
 
@@ -239,13 +239,14 @@ function Gap({ run, summary }: { run: RunResult; summary: RunSummary | undefined
             Average of {RUN_COUNT} runs: {describeGap(summary.averageGap).toLowerCase()}. The agent won{" "}
             {Math.round(summary.winRate * 100)}% of them.
           </p>
-          <p className="mt-1 font-medium">{describeLuck(gap, summary.gaps)}</p>
+          <LuckWarning gap={gap} gaps={summary.gaps} />
         </>
       ) : (
         <p className="mt-1 text-slate-600">Working out the average of {RUN_COUNT} runs…</p>
       )}
       <p className="mt-2 text-sm text-slate-600">
-        The lead follows from the assumed chances. It isn&apos;t evidence that the agent works; the real pilot would test that.
+        The chart shows the run that was closest to the 500-run average with the agent&apos;s own plan and both
+        sliders at 40%. The lead follows from the assumed chances. It isn&apos;t evidence that the agent works; the real pilot would test that.
       </p>
     </div>
   );
@@ -257,14 +258,20 @@ function describeGap(gap: number): string {
   return `Agent ${gap > 0 ? "ahead" : "behind"} by ${points} point${points === 1 ? "" : "s"} of recovery`;
 }
 
-/** Tells the viewer when the run on the chart is unusual, in either direction. */
-function describeLuck(gap: number, gaps: number[]): string {
+/** Edits and sliders can make the chosen run unusual. If they do, say so, in either direction. */
+function LuckWarning({ gap, gaps }: { gap: number; gaps: number[] }) {
   const share = (test: (g: number) => boolean) => Math.min(99, Math.floor((100 * gaps.filter(test).length) / gaps.length));
   const below = share((g) => g < gap - 1e-9);
   const above = share((g) => g > gap + 1e-9);
-  if (below >= 80) return `The run on the chart is a lucky one: its gap beats ${below}% of the ${gaps.length}. Trust the average instead.`;
-  if (above >= 80) return `The run on the chart is an unlucky one: ${above}% of the ${gaps.length} have a bigger gap. Trust the average instead.`;
-  return "The run on the chart is a fairly typical one.";
+  if (below < 80 && above < 80) return null;
+  return (
+    <p className="mt-1 font-medium">
+      {below >= 80
+        ? `With these choices, the run on the chart is a lucky one: its gap beats ${below}% of the ${gaps.length}.`
+        : `With these choices, the run on the chart is an unlucky one: ${above}% of the ${gaps.length} have a bigger gap.`}{" "}
+      Trust the average instead.
+    </p>
+  );
 }
 
 function WeekTable({ run, summary }: { run: RunResult; summary: RunSummary | undefined }) {

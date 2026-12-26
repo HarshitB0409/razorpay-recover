@@ -64,12 +64,16 @@ export function learningLine(
     const shifted = moved.filter(
       (r) => usualOpenHour(r.parent.history) !== r.planned.message!.hour,
     ).length;
+    const who = moved.length === 1 ? "this parent" : "these parents";
+    const allShifted = shifted === moved.length;
     parts.push(
-      hours.length === 1
-        ? `Moved ${plural(moved.length, "message")} to ${hourLabel(hours[0])}, when ${moved.length === 1 ? "this parent" : "these parents"} opened past messages.`
-        : `Moved ${plural(moved.length, "message")} to when these parents opened past messages: ${listNames(groups)}.`,
+      hours.length === 1 && allShifted
+        ? `Moved ${plural(moved.length, "message")} to ${hourLabel(hours[0])}, the closest hour outside your quiet hours to when ${who} opened past messages.`
+        : hours.length === 1
+        ? `Moved ${plural(moved.length, "message")} to ${hourLabel(hours[0])}, when ${who} opened past messages.`
+        : `Moved ${plural(moved.length, "message")} to when ${who} opened past messages: ${listNames(groups)}.`,
     );
-    if (shifted > 0) {
+    if (shifted > 0 && !(hours.length === 1 && allShifted)) {
       parts.push(
         `For ${shifted} of them, that hour is in your quiet hours, so the agent used the closest allowed one.`,
       );

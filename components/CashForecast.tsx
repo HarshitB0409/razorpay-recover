@@ -18,7 +18,7 @@ export function CashForecast({ state }: { state: DemoState }) {
   const weeksRun = state.history.length;
 
   if (!forecast) return <p className="text-slate-600">Working out the forecast…</p>;
-  const { low, high } = forecast;
+  const { low, high, insideShare } = forecast;
 
   return (
     <div className="max-w-3xl">
@@ -26,7 +26,7 @@ export function CashForecast({ state }: { state: DemoState }) {
         {lakh(low).replace(" lakh", "")} to {lakh(high).replace("₹", "")} of the {lakh(TOTAL)} is likely this month
       </h2>
       <p className="mt-1 text-sm text-slate-600">
-        In 500 simulated months, the amount collected fell in this range 8 times out of 10.
+        In 500 simulated months, the amount collected fell in this range {Math.round(insideShare * 100)}% of the time.
         {weeksRun === 0
           ? " It moves with your edits and skips until you run week 1."
           : " This is the forecast from the start of week 1, kept fixed so you can check it."}
@@ -77,6 +77,7 @@ export function CashForecast({ state }: { state: DemoState }) {
   );
 }
 
+/** `low` and `high` are the rounded figures on screen, so the verdict always matches them. */
 export function compareWithForecast(collected: number, low: number, high: number): string {
   const actual = `Collected ${rupees(collected)}`;
   if (collected < low) return `${actual}, which is ${rupees(low - collected)} below the forecast range.`;

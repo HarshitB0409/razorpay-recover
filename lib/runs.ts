@@ -13,9 +13,14 @@ export interface RunSummary {
   averageGap: number;
   /** Share of runs where the agent recovered more. A tie is not a win. */
   winRate: number;
-  /** 10th and 90th percentile of the rupees collected by week 4. */
+  /**
+   * 10th and 90th percentile of the rupees collected by week 4, rounded to ₹0.1 lakh.
+   * The rounded range is the only one kept, so what the page shows is what it checks against.
+   */
   low: number;
   high: number;
+  /** Share of the runs that landed in that range. */
+  insideShare: number;
   /** Average opt-outs over the 4 weeks. */
   agentOptOuts: number;
   standardOptOuts: number;
@@ -47,11 +52,14 @@ export function summariseRuns(
   }
   collected.sort((a, b) => a - b);
   gaps.sort((a, b) => a - b);
+  const low = roundToTenthOfLakh(percentile(collected, 0.1));
+  const high = roundToTenthOfLakh(percentile(collected, 0.9));
   return {
     averageGap: gaps.reduce(add, 0) / RUN_COUNT,
     winRate: wins / RUN_COUNT,
-    low: percentile(collected, 0.1),
-    high: percentile(collected, 0.9),
+    low,
+    high,
+    insideShare: collected.filter((c) => c >= low && c <= high).length / RUN_COUNT,
     agentOptOuts: agentOptOuts / RUN_COUNT,
     standardOptOuts: standardOptOuts / RUN_COUNT,
     gaps,
@@ -62,7 +70,29 @@ function percentile(sorted: number[], share: number): number {
   const position = share * (sorted.length - 1);
   const below = Math.floor(position);
   const above = Math.ceil(position);
-  return Math.round(sorted[below] + (sorted[above] - sorted[below]) * (position - below));
+  return sorted[below] + (sorted[above] - sorted[below]) * (position - below);
+}
+
+function roundToTenthOfLakh(amount: number): number {
+  return Math.round(amount / 10_000) * 10_000;
+}
+
+/**
+ * The seed of the run closest to the average of the 500: the smallest distance at week 4 across
+ * both lines of the chart. The first one wins a tie.
+ */
+export function findTypicalSeed(parents: Parent[], policies: WeekPolicy[], assumptions: Assumptions): number {
+  const cache: RowCache = new Map();
+  const ends = Array.from({ length: RUN_COUNT }, (_, i) => {
+    const seed = SEED + i + 1;
+    const run = simulate(parents, policies, assumptions, seed, cache);
+    return { seed, agent: run.agentPercent[WEEKS - 1], standard: run.standardPercent[WEEKS - 1] };
+  });
+  const average = (key: "agent" | "standard") => ends.reduce((sum, e) => sum + e[key], 0) / RUN_COUNT;
+  const agent = average("agent");
+  const standard = average("standard");
+  const distance = (e: (typeof ends)[number]) => Math.hypot(e.agent - agent, e.standard - standard);
+  return ends.reduce((best, e) => (distance(e) < distance(best) - 1e-9 ? e : best)).seed;
 }
 
 /** The average gap at every slider value, with the other slider left where it is. */

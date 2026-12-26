@@ -55,3 +55,43 @@ In this demo, simple rules stand in for the model that would pick each parent's 
 **What I changed, and why:** Nothing. Approved as built.
 
 **Mistake caught:** None in the app. One automated browser check read the settings list instead of the parent's row, so Claude Code confirmed that result from a screenshot.
+
+## Step 5: Split offer and cash forecast
+
+**When and what I asked for:** 27 Dec 2026, about 00:40. "Do all the remaining steps in one go." For this step: a message preview with the owner's minimum check, and the month's forecast range.
+
+**What Claude Code built:** A WhatsApp-style preview with an editable first payment that is blocked below the minimum, and a forecast bar that fills with what has been collected. The range is the 10th to 90th percentile of the 500 runs, as I asked in the plan.
+
+**What I changed, and why:** I rejected the claim that the result was inside the forecast. My reason: "₹2.52 lakh is above the ₹2.5 lakh top of the forecast, so don't call it inside the range."
+
+**Mistake caught:** I caught this one. The page showed a rounded ₹2.5 lakh but compared against an unrounded ₹2.54 lakh. The rounded range is now the only one used, for display and for the check, and the page gives the share of runs it really holds for (77%).
+
+## Step 6: Simulation and results
+
+**When and what I asked for:** 27 Dec 2026, about 00:40, in the same request. Run week and Reset, recovery for both treatments over 4 weeks, opt-outs, a line on what the agent learned, and an activity log.
+
+**What Claude Code built:** One simulation function that the live demo, the 500 runs and the sliders all share, so they cannot disagree. My step 3 correction is in it and tested: a forgetful parent who gets a split offer pays at the reminder rate.
+
+**What I changed, and why:** I switched the chart from the first seed we fixed to the run closest to the 500-run average. My reason: "the chart should show a typical result, not a lucky one, since that's what reviewers will remember." The agent's lead on the chart went from 32 points to 14.
+
+**Mistake caught:** The first seed gave a bigger lead than 99% of the 500 runs. Claude Code measured this and raised it instead of changing the seed itself. The new run is found by a rule, and a test recomputes it so it cannot be hand-picked.
+
+## Step 7: Assumption sliders
+
+**When and what I asked for:** 27 Dec 2026, about 00:40, in the same request. Two sliders, split acceptance and reminder response, that replay all 4 weeks and show where the agent's lead disappears.
+
+**What Claude Code built:** Both sliders. The lead is checked on the average of 500 runs at every value from 10% to 60%. It never disappears: with both sliders at 10%, the agent still leads by 6 points on average and wins 85% of runs.
+
+**What I changed, and why:** Nothing. Approved as built.
+
+**Mistake caught:** Checking the whole range first took 5.6 seconds, long enough to freeze the page. Claude Code removed the repeated work, and the check now runs in the background while the chart redraws at once.
+
+## Step 8: Check and deploy
+
+**When and what I asked for:** 27 Dec 2026, about 00:40, in the same request. Run the full demo path, take each slider to its lowest value, and fix anything that reads wrong.
+
+**What Claude Code did:** Played the demo path and a messier one (a pause, cash payments, a week with nothing approved) in Chrome on the production build, at desktop and phone width. It also searched the code for phone numbers, keys and personal details, and found none. Not deployed yet.
+
+**What I changed, and why:** Nothing beyond the changes under steps 5 and 6.
+
+**Mistake caught:** The messier path showed the page calling one run both "unlucky" and "typical". Caught by Claude Code and reworded.

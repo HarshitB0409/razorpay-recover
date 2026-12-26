@@ -5,8 +5,9 @@ import { DEFAULT_ASSUMPTIONS as BASE } from "../lib/assumptions";
 import { PARENTS } from "../lib/data";
 import { INITIAL_STATE, demoReducer, fullMonth, type DemoAction, type DemoState } from "../lib/demo-state";
 import { buildPlan } from "../lib/plan";
-import { SEED } from "../lib/random";
-import { describeLead, summariseRuns } from "../lib/runs";
+import { CHART_SEED, SEED } from "../lib/random";
+import { describeLead, findTypicalSeed, summariseRuns } from "../lib/runs";
+import { compareWithForecast } from "../components/CashForecast";
 import { DEFAULT_SETTINGS } from "../lib/settings";
 import { simulate, type RunResult, type WeekPolicy } from "../lib/simulate";
 import { learningLine } from "../lib/story";
@@ -153,7 +154,7 @@ test("playing the demo week by week matches replaying it in one go", () => {
   }, { type: "skip", id: "p01" });
   for (let i = 0; i < 4; i++) state = play(state, approveAll, runWeek);
   assert.equal(state.week, 5);
-  assert.deepEqual(simulate(PARENTS, fullMonth(state), BASE, SEED), state.run);
+  assert.deepEqual(simulate(PARENTS, fullMonth(state), BASE, CHART_SEED), state.run);
   assert.equal(play(state, runWeek), state);
   assert.ok(state.log.some((e) => e.week === 1 && e.text === "Owner approved 29 moves, skipped 1."));
 });
@@ -214,4 +215,19 @@ test("the agent's own code never mentions the hidden type", () => {
   for (const file of ["lib/plan.ts", "lib/history.ts"]) {
     assert.ok(!/salary_day|short_of_cash|long_overdue|do_not_contact/.test(readFileSync(file, "utf8")), file);
   }
+});
+
+test("the chart shows the run closest to the 500-run average, not a hand-picked one", () => {
+  assert.equal(CHART_SEED, findTypicalSeed(PARENTS, month(), BASE));
+  const run = simulate(PARENTS, month(), BASE, CHART_SEED);
+  const { averageGap } = summariseRuns(PARENTS, month(), BASE);
+  assert.ok(Math.abs(run.agentPercent[3] - run.standardPercent[3] - averageGap) < 1);
+});
+
+test("the forecast verdict uses the same rounded range the page shows", () => {
+  const { low, high } = summariseRuns(PARENTS, month(), BASE);
+  assert.deepEqual([low % 10000, high % 10000], [0, 0]);
+  assert.match(compareWithForecast(252000, 180000, 250000), /₹2,000 above the forecast range/);
+  assert.match(compareWithForecast(250000, 180000, 250000), /inside the forecast range/);
+  assert.match(compareWithForecast(179000, 180000, 250000), /₹1,000 below the forecast range/);
 });

@@ -11,7 +11,7 @@ import {
   type OwnerEdit,
   type PlanInputs,
 } from "./plan";
-import { SEED } from "./random";
+import { CHART_SEED } from "./random";
 import { DEFAULT_SETTINGS, type Settings } from "./settings";
 import { simulate, type RunResult, type WeekPolicy } from "./simulate";
 import { activityLine, paymentLine, plural } from "./story";
@@ -165,7 +165,7 @@ function runWeek(state: DemoState): DemoState {
       .map((r) => r.parent.id),
   };
   const history = [...state.history, policy];
-  const run = simulate(PARENTS, history, DEFAULT_ASSUMPTIONS, SEED);
+  const run = simulate(PARENTS, history, DEFAULT_ASSUMPTIONS, CHART_SEED);
   const undecided = count("waiting");
 
   let next: DemoState = {
