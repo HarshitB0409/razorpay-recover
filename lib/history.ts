@@ -1,4 +1,4 @@
-import { dayOfMonth } from "./dates";
+import { dayOfMonth, daysBetween } from "./dates";
 import type { Payment } from "./types";
 
 export interface PaymentWindow {
@@ -21,4 +21,25 @@ export function findPaymentWindow(history: Payment[]): PaymentWindow | null {
     }
   }
   return best;
+}
+
+/** The centre's standard rule: reminders this many days after the due date. */
+export const REMINDER_DAYS = [3, 7, 10];
+
+export function monthsOfHistory(history: Payment[]): number {
+  return new Set(history.map((p) => p.month)).size;
+}
+
+export function monthsPaidInParts(history: Payment[], monthlyFee: number): number {
+  return new Set(history.filter((p) => p.amountPaid < monthlyFee).map((p) => p.month)).size;
+}
+
+/** Months where the payment came within 3 days of the last reminder, out of months with one. */
+export function promptPayments(history: Payment[]): { prompt: number; reminded: number } {
+  const reminded = history.filter((p) => p.remindersSent > 0);
+  const prompt = reminded.filter((p) => {
+    const lastReminder = REMINDER_DAYS[Math.min(p.remindersSent, REMINDER_DAYS.length) - 1];
+    return daysBetween(p.dueDate, p.paidDate) - lastReminder <= 3;
+  });
+  return { prompt: prompt.length, reminded: reminded.length };
 }

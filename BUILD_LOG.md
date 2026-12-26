@@ -35,3 +35,13 @@ In this demo, simple rules stand in for the model that would pick each parent's 
 **What I changed, and why:** Nothing. Approved as built.
 
 **Mistake caught:** The first test run passed with 0 tests run, because Node 20 did not find the TypeScript test files. Caught by Claude Code. The test command now lists the files itself and fails if there are none.
+
+## Step 3: Agent rules
+
+**When and what I asked for:** 27 Dec 2026, about 00:15. "Next step": the six rules that pick one move per parent, in order, each with a one-line reason and a test, without reading the hidden type.
+
+**What Claude Code built:** `lib/agent.ts` and 15 tests. The hidden type is removed before the agent runs. Where the spec was unclear, it chose three limits: Wait looks at most 14 days ahead, the rest of a split is due on the next 15th at least 7 days away, and the minimum first payment starts at ₹5,000.
+
+**What I changed, and why:** I kept rule 5 as written, so a forgetful parent who ignores 3 reminders is offered a split. I corrected how the simulation will treat that in step 6: they pay at the same rate as after a reminder, not at the cash-strapped split rate, "so the switch doesn't inflate the agent's lead."
+
+**Mistake caught:** No code mistake in this step. One claim to avoid: the agent picks the best move for all 30 parents, but that is not accuracy, because the data and the rules were written together.

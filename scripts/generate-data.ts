@@ -1,12 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { TODAY, addDays, addMonths, daysBetween } from "../lib/dates";
-import { findPaymentWindow } from "../lib/history";
+import { REMINDER_DAYS, findPaymentWindow } from "../lib/history";
 import { SEED, createRandom } from "../lib/random";
 import type { Dataset, Flag, Parent, ParentType, Payment } from "../lib/types";
 
 const EXPECTED_TOTAL = 380_000;
-const REMINDER_DAYS = [3, 7, 10];
 const HISTORY_MONTHS = 6;
 
 const TYPES: Record<ParentType, { count: number; amountDue: number; monthlyFee: number }> = {
