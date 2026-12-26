@@ -1,0 +1,27 @@
+# Build log
+
+In this demo, simple rules stand in for the model that would pick each parent's move. All data is synthetic.
+
+## Plan
+
+**When and what I asked for:** 26 Dec 2026, approved about 20:30. A short plan before any code: the pages, the data files, and how the 4-week simulation will run.
+
+**What Claude Code proposed:** One page with four tabs, a seeded data file, and a simulation written as a pure function. It tested the spec's numbers first and raised two problems: a 4-parent holdout tied or won in about 1 run in 5, and the spec's chances did not produce the spec's forecast once all 30 parents were counted.
+
+**What I changed, and why:**
+
+- **Holdout.** I replaced the 4-parent holdout with all 30 parents run under both treatments, using the same random draws. The page shows one fixed run, with the average gap and win rate over 500 runs below it. My reason: "with only 4 parents in a holdout, one lucky or unlucky parent could swing the result, but running all 30 under both treatments with the same random draws means any gap comes only from the treatment. The 85/15 split is for the real pilot, where each parent can only get one treatment."
+- **Forecast range.** I changed it from ±10% to the 10th to 90th percentile of the 500 runs, "so it holds about 8 times in 10."
+- **Two chances lowered.** I accepted the proposal to cut owner-call success from 40% to 20%, and paying the rest of a split from 50% to 30%. My reason: "I chose the more cautious figures where I had the least evidence."
+
+**Mistake caught:** The spec compared a forecast for 26 parents with the ₹3.8 lakh owed by all 30. Caught by Claude Code while planning; my holdout change removes the mismatch.
+
+## Step 1: Scaffold
+
+**When and what I asked for:** 26 Dec 2026, 20:30. "Start step 1": a Next.js app with TypeScript, Tailwind and Recharts, one page, no backend, and the simulation label on every view.
+
+**What Claude Code built:** The app with four empty tabs, exported as static files, in its own git repo. The label also says that both treatments run on the same 30 parents and that the 85/15 split is only for the real pilot.
+
+**What I changed, and why:** Nothing. Approved as built.
+
+**Mistake caught:** The label was first added only to the main page, so the 404 page did not show it. Caught by Claude Code, which moved it into the shared layout.
