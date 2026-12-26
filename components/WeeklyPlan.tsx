@@ -1,14 +1,23 @@
 import { useState, type Dispatch } from "react";
 import type { Move } from "@/lib/agent";
-import { PAID_UP_STUDENTS } from "@/lib/data";
-import type { DemoAction, DemoState } from "@/lib/demo-state";
-import { lakh } from "@/lib/format";
+import { AGENT_PARENTS, PAID_UP_STUDENTS } from "@/lib/data";
+import { isFinished, type DemoAction, type DemoState } from "@/lib/demo-state";
+import { lakh, rupees } from "@/lib/format";
 import { MOVES, MOVE_LABELS, WEEKS, buildPlan } from "@/lib/plan";
 import { PlanRow } from "./PlanRow";
 import { SettingsPanel } from "./SettingsPanel";
 import { button } from "./ui";
 
-export function WeeklyPlan({ state, dispatch }: { state: DemoState; dispatch: Dispatch<DemoAction> }) {
+interface Props {
+  state: DemoState;
+  dispatch: Dispatch<DemoAction>;
+}
+
+export function WeeklyPlan({ state, dispatch }: Props) {
+  return isFinished(state) ? <MonthEnd state={state} /> : <OpenPlan state={state} dispatch={dispatch} />;
+}
+
+function OpenPlan({ state, dispatch }: Props) {
   const [filter, setFilter] = useState<Move | "all">("all");
   const { week, settings } = state;
   const rows = buildPlan(state.parents, state);
@@ -70,6 +79,53 @@ export function WeeklyPlan({ state, dispatch }: { state: DemoState; dispatch: Di
         ))}
       </ul>
       {shown.length === 0 && <p className="py-6 text-sm text-slate-600">No parents have this move right now.</p>}
+      <PaidSoFar state={state} />
     </>
+  );
+}
+
+function MonthEnd({ state }: { state: DemoState }) {
+  const { parents } = state;
+  return (
+    <>
+      <h2 className="text-xl font-semibold">
+        {lakh(parents.reduce((sum, p) => sum + p.amountDue, 0))} still overdue across {parents.length} parents after {WEEKS} weeks
+      </h2>
+      <p className="mt-1 text-sm text-slate-600">
+        The month is over. See the Results tab, or press Reset demo to start again.
+      </p>
+      <ul className="mt-4 max-w-xl divide-y divide-slate-200 text-sm">
+        {parents.map((p) => (
+          <li key={p.id} className="flex justify-between py-2">
+            {p.parent} <span className="tabular-nums">{rupees(p.amountDue)}</span>
+          </li>
+        ))}
+      </ul>
+      <PaidSoFar state={state} />
+    </>
+  );
+}
+
+function PaidSoFar({ state }: { state: DemoState }) {
+  const payments = state.run?.weeks.flatMap((w) => w.payments) ?? [];
+  if (payments.length === 0) return null;
+  return (
+    <details className="mt-6 max-w-xl rounded-md border border-slate-200">
+      <summary className="cursor-pointer px-4 py-3 text-sm font-medium">
+        Payments so far: {payments.length}, {rupees(payments.reduce((sum, p) => sum + p.amount, 0))}
+      </summary>
+      <ul className="divide-y divide-slate-200 border-t border-slate-200 px-4 text-sm">
+        {payments.map((p) => (
+          <li key={`${p.id}-${p.week}`} className="flex justify-between py-2">
+            <span>
+              {AGENT_PARENTS.find((x) => x.id === p.id)!.parent}, week {p.week}
+              {p.kind === "split_first" && ", first part of a split"}
+              {p.kind === "split_rest" && ", rest of a split"}
+            </span>
+            <span className="tabular-nums">{rupees(p.amount)}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
   );
 }

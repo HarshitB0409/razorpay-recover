@@ -1,5 +1,5 @@
 import { addDays, addMonths, dayOfMonth, daysBetween } from "./dates";
-import { ordinal, rupees } from "./format";
+import { ordinal, rupees, shortDate } from "./format";
 import {
   findPaymentWindow,
   monthsOfHistory,
@@ -11,8 +11,15 @@ import type { Flag, Parent } from "./types";
 
 // Simple rules stand in for the model in this demo.
 
+/** A split the parent has started paying. `amountDue` is then the part still owed. */
+export interface AgreedSplit {
+  week: number;
+  paid: number;
+  restBy: string;
+}
+
 /** What the agent is allowed to see. The behaviour type is left out. */
-export type AgentParent = Omit<Parent, "type">;
+export type AgentParent = Omit<Parent, "type"> & { agreedSplit?: AgreedSplit };
 
 export function toAgentParent(parent: Parent): AgentParent {
   const visible: Partial<Parent> = { ...parent };
@@ -41,7 +48,7 @@ export interface SplitTerms {
   restBy: string;
 }
 
-export type Proposal = { rule: 1 | 2 | 3 | 4 | 5 | 6; reason: string } & (
+export type Proposal = { rule: 1 | 2 | 3 | 4 | 5 | 6 | "agreed_split"; reason: string } & (
   | { move: "stop" }
   | { move: "wait"; until: string }
   | { move: "owner_calls" }
@@ -52,7 +59,7 @@ export type Proposal = { rule: 1 | 2 | 3 | 4 | 5 | 6; reason: string } & (
 export type Move = Proposal["move"];
 
 export const STANDARD_HOUR = 11;
-const MIN_HISTORY_MONTHS = 3;
+export const MIN_HISTORY_MONTHS = 3;
 /** A payment window further off than this counts as next month's, not one to wait for. */
 const MAX_WAIT_DAYS = 14;
 /** The rest of a split is due on the 15th, unless that is closer than this. */
@@ -77,6 +84,15 @@ export function proposeMove(parent: AgentParent, context: AgentContext): Proposa
   // 1. Never contact these parents.
   const stopReason = findStopReason(parent, context);
   if (stopReason) return { rule: 1, move: "stop", reason: stopReason };
+
+  // Not one of the spec's rules: a parent who has paid the first part gets until the agreed date.
+  if (parent.agreedSplit) {
+    const { paid, restBy } = parent.agreedSplit;
+    const soFar = `Paid ${rupees(paid)} of the split`;
+    return today <= restBy
+      ? { rule: "agreed_split", move: "wait", until: restBy, reason: `${soFar}; the rest is due by ${shortDate(restBy)}` }
+      : { rule: "agreed_split", move: "remind", reason: `${soFar}, but the rest was due by ${shortDate(restBy)}`, message };
+  }
 
   // 2. Too little history to judge.
   if (monthsOfHistory(history) < MIN_HISTORY_MONTHS) {

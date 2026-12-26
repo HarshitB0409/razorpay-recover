@@ -36,7 +36,10 @@ export function MoveEditor({
 }) {
   const { parent, planned } = row;
   const [move, setMove] = useState<Move>(planned.move);
-  const [date, setDate] = useState(planned.date ?? weekStart(week));
+  // An agreed split can run past the end of the demo, so start from a date that can be saved.
+  const [date, setDate] = useState(
+    planned.date && planned.date <= weekEnd(WEEKS) ? planned.date : weekStart(week),
+  );
   const [firstAmount, setFirstAmount] = useState(
     String(planned.split?.firstAmount ?? Math.max(Math.ceil(parent.amountDue / 2), settings.minFirstPayment)),
   );

@@ -1,5 +1,6 @@
 import {
   STANDARD_HOUR,
+  MIN_HISTORY_MONTHS,
   proposeMove,
   splitWith,
   type AgentParent,
@@ -10,6 +11,7 @@ import {
 } from "./agent";
 import { TODAY, addDays } from "./dates";
 import { rupees, shortDate } from "./format";
+import { monthsOfHistory, usualOpenHour } from "./history";
 import { nearestAllowedHour, type Settings } from "./settings";
 
 export const WEEKS = 4;
@@ -72,13 +74,15 @@ export interface PlanRow {
   /** Set when the row can't be approved. */
   error: string | null;
   status: "waiting" | "approved" | "skipped" | "paid_in_cash";
+  /** True when the message goes at the hour this parent usually opens them. */
+  usesLearnedHour: boolean;
 }
 
 export function buildPlan(parents: AgentParent[], inputs: PlanInputs): PlanRow[] {
   return parents.map((parent) => buildRow(parent, inputs));
 }
 
-function buildRow(parent: AgentParent, inputs: PlanInputs): PlanRow {
+export function buildRow(parent: AgentParent, inputs: PlanInputs): PlanRow {
   const { week, settings, paidInCash } = inputs;
   const today = weekStart(week);
   const proposal = proposeMove(parent, {
@@ -90,12 +94,17 @@ function buildRow(parent: AgentParent, inputs: PlanInputs): PlanRow {
 
   // Rule 1 beats the owner's edit, so an edit can never message an opted-out parent.
   const canEdit = proposal.rule !== 1;
-  const edit = canEdit ? activeEdit(inputs.edits[parent.id], week) : undefined;
+  const edit = canEdit ? activeEdit(inputs.edits[parent.id], parent, week) : undefined;
   const planned = edit ? applyEdit(edit, parent, week) : fromProposal(proposal, today);
+  // Week 1 uses the standard hour. After that, the hour this parent opens messages most.
+  const learnedHour =
+    week > 1 && monthsOfHistory(parent.history) >= MIN_HISTORY_MONTHS
+      ? usualOpenHour(parent.history)
+      : null;
   if (planned.message) {
     planned.message = {
       ...planned.message,
-      hour: nearestAllowedHour(planned.message.hour, settings),
+      hour: nearestAllowedHour(learnedHour ?? planned.message.hour, settings),
     };
   }
   const error = planned.split
@@ -114,6 +123,7 @@ function buildRow(parent: AgentParent, inputs: PlanInputs): PlanRow {
     status: paidInCash.includes(parent.id)
       ? "paid_in_cash"
       : statusOf(inputs.decisions[parent.id], planned, error),
+    usesLearnedHour: planned.message !== null && learnedHour !== null,
   };
 }
 
@@ -129,9 +139,15 @@ export function termsOf(planned: PlannedMove): string {
   return JSON.stringify(planned);
 }
 
-/** A wait the owner set ends on its date; every other choice carries over. */
-function activeEdit(edit: OwnerEdit | undefined, week: number): OwnerEdit | undefined {
-  if (edit?.move === "wait" && edit.week < week && edit.date! <= weekStart(week)) return undefined;
+/** A wait the owner set ends on its date, and a started split replaces what came before it. */
+function activeEdit(
+  edit: OwnerEdit | undefined,
+  parent: AgentParent,
+  week: number,
+): OwnerEdit | undefined {
+  if (!edit) return undefined;
+  if (edit.move === "wait" && edit.week < week && edit.date! <= weekStart(week)) return undefined;
+  if (parent.agreedSplit && edit.week <= parent.agreedSplit.week) return undefined;
   return edit;
 }
 

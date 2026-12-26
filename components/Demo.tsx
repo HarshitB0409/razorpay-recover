@@ -3,7 +3,10 @@
 import { useReducer, useState, type KeyboardEvent } from "react";
 import { CENTRE_NAME, PRODUCT_NAME } from "@/lib/copy";
 import { INITIAL_STATE, demoReducer, type DemoAction } from "@/lib/demo-state";
+import { CashForecast } from "./CashForecast";
 import { ControlBar } from "./ControlBar";
+import { Results } from "./Results";
+import { SplitOffer } from "./SplitOffer";
 import { WeeklyPlan } from "./WeeklyPlan";
 
 const TABS = [
@@ -20,11 +23,8 @@ export function Demo() {
   const [state, dispatch] = useReducer(demoReducer, INITIAL_STATE);
   // Changing the key on reset also clears what the screens keep to themselves, like open editors.
   const [resets, setResets] = useState(0);
-  const [notice, setNotice] = useState<string | null>(null);
-  const active = TABS.find((t) => t.id === tab)!;
 
   function act(action: DemoAction) {
-    setNotice(null);
     if (action.type === "reset") setResets(resets + 1);
     dispatch(action);
   }
@@ -46,16 +46,7 @@ export function Demo() {
         <p className="mt-1 text-slate-600">{CENTRE_NAME}</p>
       </header>
 
-      <ControlBar
-        state={state}
-        dispatch={act}
-        onRunWeek={() => setNotice("Nothing was run: the simulation isn't built yet.")}
-      />
-      {notice && (
-        <p role="status" className="mt-3 rounded-md bg-slate-100 px-4 py-2 text-sm text-slate-800">
-          {notice}
-        </p>
-      )}
+      <ControlBar state={state} dispatch={act} />
 
       <div
         role="tablist"
@@ -85,14 +76,10 @@ export function Demo() {
       </div>
 
       <section id="screen" role="tabpanel" aria-labelledby={`tab-${tab}`} className="py-6">
-        {tab === "plan" ? (
-          <WeeklyPlan key={resets} state={state} dispatch={act} />
-        ) : (
-          <>
-            <h2 className="text-xl font-semibold">{active.label}</h2>
-            <p className="mt-2 text-slate-600">Not built yet.</p>
-          </>
-        )}
+        {tab === "plan" && <WeeklyPlan key={resets} state={state} dispatch={act} />}
+        {tab === "split" && <SplitOffer key={resets} state={state} dispatch={act} />}
+        {tab === "forecast" && <CashForecast state={state} />}
+        {tab === "results" && <Results state={state} dispatch={act} />}
       </section>
     </main>
   );

@@ -1,4 +1,5 @@
 import { useState, type Dispatch } from "react";
+import { AGENT_PARENTS } from "@/lib/data";
 import type { DemoAction, DemoState } from "@/lib/demo-state";
 import { hourLabel } from "@/lib/format";
 import { button, field } from "./ui";
@@ -9,7 +10,7 @@ export function SettingsPanel({ state, dispatch }: { state: DemoState; dispatch:
   const { settings, parents } = state;
   const [minimum, setMinimum] = useState(String(settings.minFirstPayment));
   const minimumIsValid = /^\d+$/.test(minimum) && Number(minimum) > 0;
-  const listed = parents.filter((p) => settings.doNotContact.includes(p.id));
+  const listed = AGENT_PARENTS.filter((p) => settings.doNotContact.includes(p.id));
   const change = (changes: Partial<typeof settings>) => dispatch({ type: "change_settings", changes });
 
   return (

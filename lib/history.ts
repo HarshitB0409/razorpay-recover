@@ -43,3 +43,23 @@ export function promptPayments(history: Payment[]): { prompt: number; reminded: 
   });
   return { prompt: prompt.length, reminded: reminded.length };
 }
+
+/** The hour this parent opened messages most often. The earlier hour wins a tie. */
+export function usualOpenHour(history: Payment[]): number | null {
+  const counts = new Map<number, number>();
+  for (const { hourOpened } of history) {
+    if (hourOpened !== null) counts.set(hourOpened, (counts.get(hourOpened) ?? 0) + 1);
+  }
+  const ranked = [...counts].sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  return ranked[0]?.[0] ?? null;
+}
+
+/** The day of the month this parent paid on most often. */
+export function usualPayday(history: Payment[]): number {
+  const counts = new Map<number, number>();
+  for (const { paidDate } of history) {
+    const day = dayOfMonth(paidDate);
+    counts.set(day, (counts.get(day) ?? 0) + 1);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0][0];
+}
