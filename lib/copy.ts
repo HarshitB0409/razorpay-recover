@@ -1,5 +1,5 @@
 /** Change the name here and it updates everywhere. */
-export const PRODUCT_NAME = "[Product name]";
+export const PRODUCT_NAME = "Razorpay Recover";
 
 export const CENTRE_NAME = "Demo Coaching Centre, Kota";
 
