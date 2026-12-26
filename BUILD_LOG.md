@@ -45,3 +45,13 @@ In this demo, simple rules stand in for the model that would pick each parent's 
 **What I changed, and why:** I kept rule 5 as written, so a forgetful parent who ignores 3 reminders is offered a split. I corrected how the simulation will treat that in step 6: they pay at the same rate as after a reminder, not at the cash-strapped split rate, "so the switch doesn't inflate the agent's lead."
 
 **Mistake caught:** No code mistake in this step. One claim to avoid: the agent picks the best move for all 30 parents, but that is not accuracy, because the data and the rules were written together.
+
+## Step 4: Weekly plan and owner controls
+
+**When and what I asked for:** 27 Dec 2026, about 00:30. The plan and controls screens: 30 rows with a move and a reason, Approve, Edit, Skip, Mark paid in cash, Approve all, a settings panel, and a Pause switch that disables Run week.
+
+**What Claude Code built:** The screens, the logic behind them and 12 tests. It made three choices the spec did not cover: Edit is off for Stop parents so an edit can never message someone who opted out, saving an edit also approves that row, and an approval lapses if a settings change alters what was approved.
+
+**What I changed, and why:** Nothing. Approved as built.
+
+**Mistake caught:** None in the app. One automated browser check read the settings list instead of the parent's row, so Claude Code confirmed that result from a screenshot.

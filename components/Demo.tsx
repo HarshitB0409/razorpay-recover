@@ -1,7 +1,10 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useReducer, useState, type KeyboardEvent } from "react";
 import { CENTRE_NAME, PRODUCT_NAME } from "@/lib/copy";
+import { INITIAL_STATE, demoReducer, type DemoAction } from "@/lib/demo-state";
+import { ControlBar } from "./ControlBar";
+import { WeeklyPlan } from "./WeeklyPlan";
 
 const TABS = [
   { id: "plan", label: "Weekly plan" },
@@ -14,7 +17,17 @@ type TabId = (typeof TABS)[number]["id"];
 
 export function Demo() {
   const [tab, setTab] = useState<TabId>("plan");
+  const [state, dispatch] = useReducer(demoReducer, INITIAL_STATE);
+  // Changing the key on reset also clears what the screens keep to themselves, like open editors.
+  const [resets, setResets] = useState(0);
+  const [notice, setNotice] = useState<string | null>(null);
   const active = TABS.find((t) => t.id === tab)!;
+
+  function act(action: DemoAction) {
+    setNotice(null);
+    if (action.type === "reset") setResets(resets + 1);
+    dispatch(action);
+  }
 
   function onTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
@@ -32,6 +45,17 @@ export function Demo() {
         <h1 className="text-2xl font-semibold tracking-tight">{PRODUCT_NAME}</h1>
         <p className="mt-1 text-slate-600">{CENTRE_NAME}</p>
       </header>
+
+      <ControlBar
+        state={state}
+        dispatch={act}
+        onRunWeek={() => setNotice("Nothing was run: the simulation isn't built yet.")}
+      />
+      {notice && (
+        <p role="status" className="mt-3 rounded-md bg-slate-100 px-4 py-2 text-sm text-slate-800">
+          {notice}
+        </p>
+      )}
 
       <div
         role="tablist"
@@ -61,8 +85,14 @@ export function Demo() {
       </div>
 
       <section id="screen" role="tabpanel" aria-labelledby={`tab-${tab}`} className="py-6">
-        <h2 className="text-lg font-semibold">{active.label}</h2>
-        <p className="mt-2 text-slate-600">Not built yet.</p>
+        {tab === "plan" ? (
+          <WeeklyPlan key={resets} state={state} dispatch={act} />
+        ) : (
+          <>
+            <h2 className="text-xl font-semibold">{active.label}</h2>
+            <p className="mt-2 text-slate-600">Not built yet.</p>
+          </>
+        )}
       </section>
     </main>
   );

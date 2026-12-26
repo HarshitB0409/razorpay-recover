@@ -29,7 +29,7 @@ export interface AgentContext {
   paidInCash: readonly string[];
 }
 
-interface Message {
+export interface Message {
   channel: "WhatsApp" | "SMS";
   language: Parent["language"];
   hour: number;
@@ -51,7 +51,7 @@ export type Proposal = { rule: 1 | 2 | 3 | 4 | 5 | 6; reason: string } & (
 
 export type Move = Proposal["move"];
 
-const STANDARD_HOUR = 11;
+export const STANDARD_HOUR = 11;
 const MIN_HISTORY_MONTHS = 3;
 /** A payment window further off than this counts as next month's, not one to wait for. */
 const MAX_WAIT_DAYS = 14;
@@ -149,8 +149,12 @@ function nextWindowStart(window: PaymentWindow, today: string): string {
 function splitTerms(amountDue: number, context: AgentContext): SplitTerms | null {
   const firstAmount = Math.max(Math.ceil(amountDue / 2), context.minFirstPayment);
   if (firstAmount >= amountDue) return null;
-  let restBy = `${context.today.slice(0, 8)}15`;
-  while (daysBetween(context.today, restBy) < MIN_DAYS_FOR_REST) restBy = addMonths(restBy, 1);
+  return splitWith(firstAmount, amountDue, context.today);
+}
+
+export function splitWith(firstAmount: number, amountDue: number, today: string): SplitTerms {
+  let restBy = `${today.slice(0, 8)}15`;
+  while (daysBetween(today, restBy) < MIN_DAYS_FOR_REST) restBy = addMonths(restBy, 1);
   return { firstAmount, restAmount: amountDue - firstAmount, restBy };
 }
 
