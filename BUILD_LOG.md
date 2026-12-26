@@ -25,3 +25,13 @@ In this demo, simple rules stand in for the model that would pick each parent's 
 **What I changed, and why:** Nothing. Approved as built.
 
 **Mistake caught:** The label was first added only to the main page, so the 404 page did not show it. Caught by Claude Code, which moved it into the shared layout.
+
+## Step 2: Data
+
+**When and what I asked for:** 27 Dec 2026, 00:09. "Start next step": a script that writes `data/parents.json` from a fixed seed, checks that the 30 overdue parents owe exactly ₹3,80,000, and prints a summary by type.
+
+**What Claude Code built:** The generator, the data file and 11 tests. It departed from the spec in five ways: no `holdout` field, a count of reminders sent for the unpaid amount, a monthly fee field, two entries for a month paid in parts, and long overdue parents owing two months of ₹11,000. No new fees fall due during the 4 weeks.
+
+**What I changed, and why:** Nothing. Approved as built.
+
+**Mistake caught:** The first test run passed with 0 tests run, because Node 20 did not find the TypeScript test files. Caught by Claude Code. The test command now lists the files itself and fails if there are none.

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "data": "tsx scripts/generate-data.ts",
+    "test": "node scripts/run-tests.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

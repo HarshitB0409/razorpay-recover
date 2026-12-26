@@ -1,0 +1,2381 @@
+{
+  "note": "Synthetic data. Every person here is made up.",
+  "seed": 20261228,
+  "today": "2026-12-28",
+  "totalStudents": 120,
+  "paidUpStudents": 90,
+  "parents": [
+    {
+      "id": "p01",
+      "parent": "Thomas Mathew",
+      "student": "Anna Mathew",
+      "batch": "JEE 2028",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-08",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-06",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-08-31",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-06",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-07",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 19
+        }
+      ],
+      "flags": [],
+      "type": "forgetful"
+    },
+    {
+      "id": "p02",
+      "parent": "Lakshmi Iyer",
+      "student": "Karthik Iyer",
+      "batch": "JEE 2028",
+      "language": "English",
+      "whatsappOptIn": false,
+      "monthlyFee": 9000,
+      "amountDue": 9000,
+      "dueDate": "2026-12-12",
+      "daysOverdue": 16,
+      "currentReminders": {
+        "sent": 1,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-12",
+          "paidDate": "2026-06-18",
+          "amountPaid": 9000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-12",
+          "paidDate": "2026-07-22",
+          "amountPaid": 9000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-12",
+          "paidDate": "2026-08-24",
+          "amountPaid": 9000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-12",
+          "paidDate": "2026-09-26",
+          "amountPaid": 9000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-12",
+          "paidDate": "2026-10-19",
+          "amountPaid": 9000,
+          "remindersSent": 1,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-12",
+          "paidDate": "2026-11-23",
+          "amountPaid": 9000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 20
+        }
+      ],
+      "flags": [
+        "opted_out"
+      ],
+      "type": "do_not_contact"
+    },
+    {
+      "id": "p03",
+      "parent": "Imran Khan",
+      "student": "Zoya Khan",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 9000,
+      "amountDue": 9000,
+      "dueDate": "2026-12-10",
+      "daysOverdue": 18,
+      "currentReminders": {
+        "sent": 1,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-10",
+          "paidDate": "2026-06-11",
+          "amountPaid": 9000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-10",
+          "paidDate": "2026-07-24",
+          "amountPaid": 9000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-10",
+          "paidDate": "2026-08-20",
+          "amountPaid": 9000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-10",
+          "paidDate": "2026-09-22",
+          "amountPaid": 9000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-10",
+          "paidDate": "2026-10-12",
+          "amountPaid": 9000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-10",
+          "paidDate": "2026-11-13",
+          "amountPaid": 9000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [
+        "wrong_number"
+      ],
+      "type": "do_not_contact"
+    },
+    {
+      "id": "p04",
+      "parent": "Manoj Jain",
+      "student": "Diya Jain",
+      "batch": "JEE 2028",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        }
+      ],
+      "flags": [],
+      "type": "salary_day"
+    },
+    {
+      "id": "p05",
+      "parent": "Kiran Deshmukh",
+      "student": "Om Deshmukh",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        }
+      ],
+      "flags": [],
+      "type": "salary_day"
+    },
+    {
+      "id": "p06",
+      "parent": "Ramesh Gurjar",
+      "student": "Lakshya Gurjar",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": false,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-10-30",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-11-29",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "forgetful"
+    },
+    {
+      "id": "p07",
+      "parent": "Sunita Verma",
+      "student": "Aarav Verma",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 14000,
+      "amountDue": 14000,
+      "dueDate": "2026-12-01",
+      "daysOverdue": 27,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 1
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-14",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-23",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-01",
+          "paidDate": "2026-07-23",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-01",
+          "paidDate": "2026-08-05",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-22",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-09-22",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-23",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-11-04",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-19",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-28",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "short_of_cash"
+    },
+    {
+      "id": "p08",
+      "parent": "Rekha Mishra",
+      "student": "Aditya Mishra",
+      "batch": "JEE 2027",
+      "language": "English",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        }
+      ],
+      "flags": [],
+      "type": "salary_day"
+    },
+    {
+      "id": "p09",
+      "parent": "Salma Sheikh",
+      "student": "Rehan Sheikh",
+      "batch": "JEE 2027",
+      "language": "English",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-06-30",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-07",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-05",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-11-29",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        }
+      ],
+      "flags": [],
+      "type": "forgetful"
+    },
+    {
+      "id": "p10",
+      "parent": "Suresh Yadav",
+      "student": "Priya Yadav",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "salary_day"
+    },
+    {
+      "id": "p11",
+      "parent": "Anil Agarwal",
+      "student": "Tanvi Agarwal",
+      "batch": "JEE 2027",
+      "language": "English",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        }
+      ],
+      "flags": [],
+      "type": "salary_day"
+    },
+    {
+      "id": "p12",
+      "parent": "Bhavna Mehta",
+      "student": "Harsh Mehta",
+      "batch": "JEE 2028",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 9000,
+      "amountDue": 9000,
+      "dueDate": "2026-12-08",
+      "daysOverdue": 20,
+      "currentReminders": {
+        "sent": 1,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-08",
+          "paidDate": "2026-06-20",
+          "amountPaid": 9000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-08",
+          "paidDate": "2026-07-09",
+          "amountPaid": 9000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-08",
+          "paidDate": "2026-08-12",
+          "amountPaid": 9000,
+          "remindersSent": 1,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-08",
+          "paidDate": "2026-09-17",
+          "amountPaid": 9000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-08",
+          "paidDate": "2026-10-22",
+          "amountPaid": 9000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-08",
+          "paidDate": "2026-11-10",
+          "amountPaid": 9000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [
+        "dispute"
+      ],
+      "type": "do_not_contact"
+    },
+    {
+      "id": "p13",
+      "parent": "Farida Ansari",
+      "student": "Ayaan Ansari",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 11000,
+      "amountDue": 22000,
+      "dueDate": "2026-11-03",
+      "daysOverdue": 55,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-05",
+          "dueDate": "2026-05-03",
+          "paidDate": "2026-05-13",
+          "amountPaid": 11000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-03",
+          "paidDate": "2026-06-27",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-03",
+          "paidDate": "2026-07-09",
+          "amountPaid": 11000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-03",
+          "paidDate": "2026-08-26",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-03",
+          "paidDate": "2026-09-23",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-03",
+          "paidDate": "2026-10-22",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 21
+        }
+      ],
+      "flags": [],
+      "type": "long_overdue"
+    },
+    {
+      "id": "p14",
+      "parent": "Gurpreet Singh",
+      "student": "Simran Singh",
+      "batch": "JEE 2028",
+      "language": "English",
+      "whatsappOptIn": true,
+      "monthlyFee": 9000,
+      "amountDue": 9000,
+      "dueDate": "2026-12-05",
+      "daysOverdue": 23,
+      "currentReminders": {
+        "sent": 1,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-05",
+          "paidDate": "2026-06-09",
+          "amountPaid": 9000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-05",
+          "paidDate": "2026-07-14",
+          "amountPaid": 9000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-05",
+          "paidDate": "2026-08-14",
+          "amountPaid": 9000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-05",
+          "paidDate": "2026-09-10",
+          "amountPaid": 9000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-05",
+          "paidDate": "2026-10-10",
+          "amountPaid": 9000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-05",
+          "paidDate": "2026-11-06",
+          "amountPaid": 9000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [
+        "dispute"
+      ],
+      "type": "do_not_contact"
+    },
+    {
+      "id": "p15",
+      "parent": "Harish Soni",
+      "student": "Dev Soni",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-07-31",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-07",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-09-29",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-03",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-11-30",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        }
+      ],
+      "flags": [],
+      "type": "forgetful"
+    },
+    {
+      "id": "p16",
+      "parent": "Meena Gupta",
+      "student": "Rohan Gupta",
+      "batch": "JEE 2028",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 14000,
+      "amountDue": 14000,
+      "dueDate": "2026-12-01",
+      "daysOverdue": 27,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 2
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-21",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-30",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-01",
+          "paidDate": "2026-07-22",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-13",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-09-22",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-10-03",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-17",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-28",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-17",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-28",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "short_of_cash"
+    },
+    {
+      "id": "p17",
+      "parent": "Usha Rao",
+      "student": "Nandini Rao",
+      "batch": "JEE 2028",
+      "language": "English",
+      "whatsappOptIn": true,
+      "monthlyFee": 14000,
+      "amountDue": 14000,
+      "dueDate": "2026-12-01",
+      "daysOverdue": 27,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 2
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-21",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-07-02",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-01",
+          "paidDate": "2026-07-20",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-16",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-26",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-09-17",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-09-27",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-17",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-16",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-26",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "short_of_cash"
+    },
+    {
+      "id": "p18",
+      "parent": "Nirmala Pandey",
+      "student": "Sneha Pandey",
+      "batch": "JEE 2027",
+      "language": "English",
+      "whatsappOptIn": true,
+      "monthlyFee": 14000,
+      "amountDue": 14000,
+      "dueDate": "2026-12-01",
+      "daysOverdue": 27,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 2
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-17",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-26",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-01",
+          "paidDate": "2026-07-14",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-14",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-28",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-09-22",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-19",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-29",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-23",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-12-04",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "short_of_cash"
+    },
+    {
+      "id": "p19",
+      "parent": "Prakash Malhotra",
+      "student": "Kabir Malhotra",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-05",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-05",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-09-30",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-05",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        }
+      ],
+      "flags": [],
+      "type": "forgetful"
+    },
+    {
+      "id": "p20",
+      "parent": "Pooja Saxena",
+      "student": "Vivaan Saxena",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "salary_day"
+    },
+    {
+      "id": "p21",
+      "parent": "Kavita Meena",
+      "student": "Ishaan Meena",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-04",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        }
+      ],
+      "flags": [],
+      "type": "salary_day"
+    },
+    {
+      "id": "p22",
+      "parent": "Vinod Rathore",
+      "student": "Kriti Rathore",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 14000,
+      "amountDue": 14000,
+      "dueDate": "2026-12-01",
+      "daysOverdue": 27,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 1
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-18",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-01",
+          "paidDate": "2026-07-15",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-14",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-25",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-09-23",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-10-05",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-16",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-24",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-20",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 20
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-12-04",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "short_of_cash"
+    },
+    {
+      "id": "p23",
+      "parent": "Ashok Nair",
+      "student": "Pallavi Nair",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 11000,
+      "amountDue": 22000,
+      "dueDate": "2026-11-10",
+      "daysOverdue": 48,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-05",
+          "dueDate": "2026-05-10",
+          "paidDate": "2026-06-02",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-10",
+          "paidDate": "2026-06-29",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-10",
+          "paidDate": "2026-07-22",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-10",
+          "paidDate": "2026-08-21",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-10",
+          "paidDate": "2026-10-04",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-10",
+          "paidDate": "2026-10-29",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 21
+        }
+      ],
+      "flags": [],
+      "type": "long_overdue"
+    },
+    {
+      "id": "p24",
+      "parent": "Mahesh Patel",
+      "student": "Riya Patel",
+      "batch": "JEE 2027",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 11000,
+      "amountDue": 22000,
+      "dueDate": "2026-11-05",
+      "daysOverdue": 53,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-05",
+          "dueDate": "2026-05-05",
+          "paidDate": "2026-05-18",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-05",
+          "paidDate": "2026-06-24",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-05",
+          "paidDate": "2026-07-20",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-05",
+          "paidDate": "2026-08-12",
+          "amountPaid": 11000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-05",
+          "paidDate": "2026-09-14",
+          "amountPaid": 11000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-05",
+          "paidDate": "2026-10-29",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        }
+      ],
+      "flags": [],
+      "type": "long_overdue"
+    },
+    {
+      "id": "p25",
+      "parent": "Sanjay Joshi",
+      "student": "Mihir Joshi",
+      "batch": "JEE 2028",
+      "language": "English",
+      "whatsappOptIn": false,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-09-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-02",
+          "amountPaid": 10000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-12-02",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "salary_day"
+    },
+    {
+      "id": "p26",
+      "parent": "Savita Kulkarni",
+      "student": "Aditi Kulkarni",
+      "batch": "JEE 2027",
+      "language": "English",
+      "whatsappOptIn": true,
+      "monthlyFee": 14000,
+      "amountDue": 14000,
+      "dueDate": "2026-12-01",
+      "daysOverdue": 27,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 2
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-22",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-07-06",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-01",
+          "paidDate": "2026-07-16",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-21",
+          "amountPaid": 14000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-09-19",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-09-27",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-23",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-11-05",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-16",
+          "amountPaid": 7000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 19
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-01",
+          "paidDate": "2026-11-29",
+          "amountPaid": 7000,
+          "remindersSent": 0,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "short_of_cash"
+    },
+    {
+      "id": "p27",
+      "parent": "Dinesh Choudhary",
+      "student": "Neha Choudhary",
+      "batch": "JEE 2028",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 11000,
+      "amountDue": 22000,
+      "dueDate": "2026-11-08",
+      "daysOverdue": 50,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-05",
+          "dueDate": "2026-05-08",
+          "paidDate": "2026-05-27",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-08",
+          "paidDate": "2026-06-27",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-08",
+          "paidDate": "2026-07-22",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-08",
+          "paidDate": "2026-08-21",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-08",
+          "paidDate": "2026-09-14",
+          "amountPaid": 11000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-08",
+          "paidDate": "2026-10-13",
+          "amountPaid": 11000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 13
+        }
+      ],
+      "flags": [],
+      "type": "long_overdue"
+    },
+    {
+      "id": "p28",
+      "parent": "Shabana Qureshi",
+      "student": "Arman Qureshi",
+      "batch": "JEE 2027",
+      "language": "English",
+      "whatsappOptIn": true,
+      "monthlyFee": 11000,
+      "amountDue": 22000,
+      "dueDate": "2026-11-01",
+      "daysOverdue": 57,
+      "currentReminders": {
+        "sent": 3,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-05",
+          "dueDate": "2026-05-01",
+          "paidDate": "2026-05-23",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-01",
+          "paidDate": "2026-06-18",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-01",
+          "paidDate": "2026-07-16",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 0,
+          "hourOpened": null
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-01",
+          "paidDate": "2026-08-25",
+          "amountPaid": 11000,
+          "remindersSent": 3,
+          "remindersOpened": 2,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-01",
+          "paidDate": "2026-09-07",
+          "amountPaid": 11000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-01",
+          "paidDate": "2026-10-11",
+          "amountPaid": 11000,
+          "remindersSent": 2,
+          "remindersOpened": 0,
+          "hourOpened": null
+        }
+      ],
+      "flags": [],
+      "type": "long_overdue"
+    },
+    {
+      "id": "p29",
+      "parent": "Geeta Tiwari",
+      "student": "Yash Tiwari",
+      "batch": "JEE 2028",
+      "language": "Hindi",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-06",
+          "dueDate": "2026-06-25",
+          "paidDate": "2026-07-07",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-07",
+          "dueDate": "2026-07-25",
+          "paidDate": "2026-08-05",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-08",
+          "dueDate": "2026-08-25",
+          "paidDate": "2026-08-31",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-09",
+          "dueDate": "2026-09-25",
+          "paidDate": "2026-10-08",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-05",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-11-30",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        }
+      ],
+      "flags": [],
+      "type": "forgetful"
+    },
+    {
+      "id": "p30",
+      "parent": "Rajesh Sharma",
+      "student": "Ananya Sharma",
+      "batch": "JEE 2028",
+      "language": "English",
+      "whatsappOptIn": true,
+      "monthlyFee": 10000,
+      "amountDue": 10000,
+      "dueDate": "2026-12-25",
+      "daysOverdue": 3,
+      "currentReminders": {
+        "sent": 0,
+        "opened": 0
+      },
+      "history": [
+        {
+          "month": "2026-10",
+          "dueDate": "2026-10-25",
+          "paidDate": "2026-11-05",
+          "amountPaid": 10000,
+          "remindersSent": 3,
+          "remindersOpened": 3,
+          "hourOpened": 21
+        },
+        {
+          "month": "2026-11",
+          "dueDate": "2026-11-25",
+          "paidDate": "2026-11-29",
+          "amountPaid": 10000,
+          "remindersSent": 1,
+          "remindersOpened": 1,
+          "hourOpened": 21
+        }
+      ],
+      "flags": [],
+      "type": "forgetful"
+    }
+  ]
+}
