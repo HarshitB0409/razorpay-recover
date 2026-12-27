@@ -80,7 +80,7 @@ In this demo, simple rules stand in for the model that would pick each parent's 
 
 **When and what I asked for:** 27 Dec 2026, about 00:40, in the same request. Two sliders, split acceptance and reminder response, that replay all 4 weeks and show where the agent's lead disappears.
 
-**What Claude Code built:** Both sliders. The lead is checked on the average of 500 runs at every value from 10% to 60%. It never disappears: with both sliders at 10% and the plan approved as proposed, the agent still leads by 5 points on average and wins 84% of runs.
+**What Claude Code built:** Both sliders. The lead is checked on the average of 500 runs at every value from 10% to 60%. It never disappears: with both sliders at 10% and the plan approved as proposed, the agent still leads by 5.4 points on average and wins 84% of runs. On my demo path (Sunita at ₹8,000, Thomas skipped) the lead is 5.5 points.
 
 **What I changed, and why:** Nothing. Approved as built.
 
@@ -90,8 +90,38 @@ In this demo, simple rules stand in for the model that would pick each parent's 
 
 **When and what I asked for:** 27 Dec 2026, about 00:40, in the same request. Run the full demo path, take each slider to its lowest value, and fix anything that reads wrong.
 
-**What Claude Code did:** Played the demo path and a messier one (a pause, cash payments, a week with nothing approved) in Chrome on the production build, at desktop and phone width. It also searched the code for phone numbers, keys and personal details, and found none. Not deployed yet.
+**What Claude Code did:** Played the demo path and a messier one (a pause, cash payments, a week with nothing approved) in Chrome on the production build, at desktop and phone width. It also searched the code for phone numbers, keys and personal details, and found none. I pushed the code and deployed it on Vercel: https://razorpay-recover-two.vercel.app/
 
 **What I changed, and why:** Nothing beyond the changes under steps 5 and 6.
 
 **Mistake caught:** The messier path showed the page calling one run both "unlucky" and "typical". Caught by Claude Code and reworded.
+
+## After step 8: Product name
+
+**When and what I asked for:** 27 Dec 2026, about 01:15. Replace the `[Product name]` placeholder with "Razorpay Recover".
+
+**What Claude Code built:** The new name in the page header and the browser tab. It also pointed out that people could take the page for an official Razorpay product, and suggested a line saying it is a concept. That line has not been added.
+
+**What I changed, and why:** I chose the name over the placeholder and over Claude Code's earlier suggestion, "Fee Recovery Agent". My reason: "it reads like a feature Razorpay could ship and says plainly that it brings back money owed."
+
+**Mistake caught:** None.
+
+## After step 8: Fixes on the live page
+
+**When and what I asked for:** 27 Dec 2026, about 13:10. Correct the slider caption, the chart's end labels, the average lead quoted at 10% and 10%, and the wait dates in week 2, without changing the seed or the demo path results.
+
+**What Claude Code built:** The caption shows the current slider values, the end labels no longer overlap, and salary-day parents in week 2 show "Until 4 Jan", the last day of their usual window. Two new tests check that no Wait shows a date before its own week, and that the demo path still ends at 57% against 43% with ₹2.16 lakh collected.
+
+**What I changed, and why:** I asked for the average lead to show one decimal, "so the page and my video match." Rounded to whole points, it read 5 or 6 depending on the owner's decisions.
+
+**Mistakes caught:** I caught four on the live page: the caption still said "both sliders at 40%" after I moved them, this log quoted a lead of 6 points where I saw 5, two chart labels overlapped, and week 2 Wait rows said "Until 2 Jan". Claude Code caught one more: Edit on a week 2 Wait row would have opened with a date that could not be saved.
+
+## After step 8: Split offer caption
+
+**When and what I asked for:** 27 Dec 2026, about 13:20. Replace the caption under the sample message with my own wording, so it does not claim the template is approved.
+
+**What Claude Code built:** My wording, word for word, with the mock template name removed. The channel, date, time and language note stay on a separate line.
+
+**What I changed, and why:** I rejected the old caption. My reason: "it called the template approved, but nothing is registered in a prototype, so I reworded it as what the real product would do rather than overclaim."
+
+**Mistake caught:** I caught this one. The "(approved)" label came from my own spec, and Claude Code built it as written without questioning it.

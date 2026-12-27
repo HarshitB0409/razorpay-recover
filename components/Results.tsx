@@ -252,7 +252,7 @@ function Gap({
       {summary ? (
         <>
           <p className="mt-1">
-            Average of {RUN_COUNT} runs: {describeGap(summary.averageGap).toLowerCase()}. The agent won{" "}
+            Average of {RUN_COUNT} runs: {describeGap(summary.averageGap, 1).toLowerCase()}. The agent won{" "}
             {Math.round(summary.winRate * 100)}% of them.
           </p>
           <LuckWarning gap={gap} gaps={summary.gaps} />
@@ -269,10 +269,10 @@ function Gap({
   );
 }
 
-function describeGap(gap: number): string {
-  const points = Math.round(Math.abs(gap));
-  if (points === 0) return "Agent and standard reminders level";
-  return `Agent ${gap > 0 ? "ahead" : "behind"} by ${points} point${points === 1 ? "" : "s"} of recovery`;
+function describeGap(gap: number, decimals = 0): string {
+  const points = Math.abs(gap).toFixed(decimals);
+  if (Number(points) === 0) return "Agent and standard reminders level";
+  return `Agent ${gap > 0 ? "ahead" : "behind"} by ${points} point${points === "1" ? "" : "s"} of recovery`;
 }
 
 /** Edits and sliders can make the chosen run unusual. If they do, say so, in either direction. */
