@@ -125,10 +125,15 @@ function Offer({ row, state, dispatch }: { row: PlanRow; state: DemoState; dispa
             {offerText(parent, shown.firstAmount, shown.restBy)}
           </p>
         </div>
-        <figcaption className="mt-2 text-sm text-slate-600">
-          Mock {message.channel === "WhatsApp" ? "WhatsApp utility template" : "SMS template"}: fee_split_v1 (approved).{" "}
-          {shortDate(planned.date!)} at {hourLabel(message.hour)}.
-          {message.language === "Hindi" && " Shown in English here; this parent's language is Hindi."}
+        <figcaption className="mt-2 space-y-2 text-sm text-slate-600">
+          <p>
+            {message.channel}, {shortDate(planned.date!)} at {hourLabel(message.hour)}.
+            {message.language === "Hindi" && " Shown in English here; this parent's language is Hindi."}
+          </p>
+          <p>
+            Sample text. In the real product, every message would use a pre-approved template: DLT-registered for
+            SMS, utility template for WhatsApp. The agent picks the template and timing, never free text.
+          </p>
         </figcaption>
       </figure>
     </div>
