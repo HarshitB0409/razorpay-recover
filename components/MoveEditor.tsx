@@ -36,10 +36,14 @@ export function MoveEditor({
 }) {
   const { parent, planned } = row;
   const [move, setMove] = useState<Move>(planned.move);
-  // An agreed split can run past the end of the demo, so start from a date that can be saved.
-  const [date, setDate] = useState(
-    planned.date && planned.date <= weekEnd(WEEKS) ? planned.date : weekStart(week),
-  );
+  // Start from a date that can be saved: the agent's own wait can end today or after the demo.
+  const [date, setDate] = useState(() => {
+    if (planned.move !== "wait") return planned.date ?? weekStart(week);
+    const tomorrow = addDays(weekStart(week), 1);
+    const end = weekEnd(WEEKS);
+    if (planned.date! < tomorrow) return tomorrow;
+    return planned.date! > end ? end : planned.date!;
+  });
   const [firstAmount, setFirstAmount] = useState(
     String(planned.split?.firstAmount ?? Math.max(Math.ceil(parent.amountDue / 2), settings.minFirstPayment)),
   );

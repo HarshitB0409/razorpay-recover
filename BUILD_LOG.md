@@ -80,7 +80,7 @@ In this demo, simple rules stand in for the model that would pick each parent's 
 
 **When and what I asked for:** 27 Dec 2026, about 00:40, in the same request. Two sliders, split acceptance and reminder response, that replay all 4 weeks and show where the agent's lead disappears.
 
-**What Claude Code built:** Both sliders. The lead is checked on the average of 500 runs at every value from 10% to 60%. It never disappears: with both sliders at 10%, the agent still leads by 6 points on average and wins 85% of runs.
+**What Claude Code built:** Both sliders. The lead is checked on the average of 500 runs at every value from 10% to 60%. It never disappears: with both sliders at 10% and the plan approved as proposed, the agent still leads by 5 points on average and wins 84% of runs.
 
 **What I changed, and why:** Nothing. Approved as built.
 

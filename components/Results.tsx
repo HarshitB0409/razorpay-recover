@@ -85,7 +85,7 @@ export function Results({ state, dispatch }: { state: DemoState; dispatch: Dispa
           {shown ? (
             <>
               <RecoveryChart run={shown} />
-              {isFullMonth && <Gap run={shown} summary={summary} />}
+              {isFullMonth && <Gap run={shown} summary={summary} assumptions={assumptions} />}
             </>
           ) : (
             <p className="rounded-md bg-slate-50 px-4 py-10 text-center text-slate-600">
@@ -171,6 +171,10 @@ export function Results({ state, dispatch }: { state: DemoState; dispatch: Dispa
   );
 }
 
+/** The plot is 230px tall for 0% to 100%: 300px less the legend, margins and week labels. */
+const PIXELS_PER_POINT = 2.3;
+const MIN_LABEL_GAP = 20;
+
 function RecoveryChart({ run }: { run: RunResult }) {
   const data = [
     { week: "Start", agent: 0, standard: 0 },
@@ -182,9 +186,13 @@ function RecoveryChart({ run }: { run: RunResult }) {
     ...Array.from({ length: WEEKS + 1 - data.length }, (_, i) => ({ week: `Week ${data.length + i}` })),
   ];
   const last = data.length - 1;
+  const end = data[last];
+  // Push the two end labels apart when the lines finish too close together to read both.
+  const shift = Math.max(0, (MIN_LABEL_GAP - Math.abs(end.agent - end.standard) * PIXELS_PER_POINT) / 2);
+  const agentIsHigher = end.agent >= end.standard;
   const lines = [
-    { key: "agent", name: "Agent", colour: CHART.agent },
-    { key: "standard", name: "Standard 3 reminders", colour: CHART.standard },
+    { key: "agent", name: "Agent", colour: CHART.agent, labelShift: agentIsHigher ? -shift : shift },
+    { key: "standard", name: "Standard 3 reminders", colour: CHART.standard, labelShift: agentIsHigher ? shift : -shift },
   ];
   return (
     <ResponsiveContainer width="100%" height={300} initialDimension={{ width: 640, height: 300 }}>
@@ -202,7 +210,7 @@ function RecoveryChart({ run }: { run: RunResult }) {
         />
         <Tooltip formatter={(value) => `${Math.round(Number(value))}%`} itemStyle={{ color: CHART.ink }} cursor={{ stroke: CHART.muted }} />
         <Legend verticalAlign="top" align="left" height={32} itemSorter={null} formatter={(name) => <span style={{ color: CHART.ink }}>{name}</span>} />
-        {lines.map(({ key, name, colour }) => (
+        {lines.map(({ key, name, colour, labelShift }) => (
           <Line
             key={key}
             dataKey={key}
@@ -214,7 +222,7 @@ function RecoveryChart({ run }: { run: RunResult }) {
             activeDot={{ r: 6, stroke: "#fff", strokeWidth: 2 }}
             label={({ x, y, index, value }) =>
               index === last ? (
-                <text x={Number(x) + 10} y={Number(y) + 4} fill={CHART.ink} fontSize={13} fontWeight={600}>
+                <text x={Number(x) + 10} y={Number(y) + 4 + labelShift} fill={CHART.ink} fontSize={13} fontWeight={600}>
                   {Math.round(Number(value))}%
                 </text>
               ) : (
@@ -228,7 +236,15 @@ function RecoveryChart({ run }: { run: RunResult }) {
   );
 }
 
-function Gap({ run, summary }: { run: RunResult; summary: RunSummary | undefined }) {
+function Gap({
+  run,
+  summary,
+  assumptions,
+}: {
+  run: RunResult;
+  summary: RunSummary | undefined;
+  assumptions: Assumptions;
+}) {
   const gap = run.agentPercent[WEEKS - 1] - run.standardPercent[WEEKS - 1];
   return (
     <div className="mt-4">
@@ -245,8 +261,9 @@ function Gap({ run, summary }: { run: RunResult; summary: RunSummary | undefined
         <p className="mt-1 text-slate-600">Working out the average of {RUN_COUNT} runs…</p>
       )}
       <p className="mt-2 text-sm text-slate-600">
-        The chart shows the run that was closest to the 500-run average with the agent&apos;s own plan and both
-        sliders at 40%. The lead follows from the assumed chances. It isn&apos;t evidence that the agent works; the real pilot would test that.
+        Sliders now: {percent(assumptions.splitAcceptance)} split acceptance,{" "}
+        {percent(assumptions.reminderResponse)} reminder response. The chart always replays the same run, the one
+        closest to the 500-run average at the default settings. The lead follows from the assumed chances. It isn&apos;t evidence that the agent works; the real pilot would test that.
       </p>
     </div>
   );

@@ -102,7 +102,10 @@ test("rule 3 over the 4 weeks: wait while the window is open, then remind", () =
   const plan = (today: string) =>
     proposeMove(makeParent({ history: paydayHistory }), { ...context, today });
   assert.equal(plan("2027-01-04").move, "wait");
-  assert.match(plan("2027-01-04").reason, /aren't over yet/);
+  assert.deepEqual(plan("2027-01-04"), {
+    rule: 3, move: "wait", until: "2027-01-04",
+    reason: "Paid on the 2nd to 4th for 4 months, so wait until those days end on the 4th",
+  });
   for (const today of ["2027-01-05", "2027-01-11", "2027-01-18"]) {
     assert.equal(plan(today).move, "remind", today);
     assert.match(plan(today).reason, /hasn't this time/);

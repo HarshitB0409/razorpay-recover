@@ -103,15 +103,14 @@ export function proposeMove(parent: AgentParent, context: AgentContext): Proposa
   const window = findPaymentWindow(history);
   const windowStart = window && nextWindowStart(window, today);
   if (window && windowStart && daysBetween(today, windowStart) <= MAX_WAIT_DAYS) {
-    const paidOn = `Paid on the ${windowLabel(window)} for ${window.matches} months`;
+    // Once the window has opened, wait for its last day instead of a start that has passed.
+    const isOpen = windowStart <= today;
+    const day = ordinal(isOpen ? window.endDay : window.startDay);
     return {
       rule: 3,
       move: "wait",
-      until: windowStart,
-      reason:
-        windowStart > today
-          ? `${paidOn}, so wait until the ${ordinal(window.startDay)}`
-          : `${paidOn}, and those days aren't over yet`,
+      until: isOpen ? addDays(windowStart, window.endDay - window.startDay) : windowStart,
+      reason: `Paid on the ${windowLabel(window)} for ${window.matches} months, so wait until ${isOpen ? `those days end on the ${day}` : `the ${day}`}`,
     };
   }
 

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { DEFAULT_ASSUMPTIONS as BASE } from "../lib/assumptions";
 import { PARENTS } from "../lib/data";
 import { INITIAL_STATE, demoReducer, fullMonth, type DemoAction, type DemoState } from "../lib/demo-state";
-import { buildPlan } from "../lib/plan";
+import { buildPlan, weekStart } from "../lib/plan";
 import { CHART_SEED, SEED } from "../lib/random";
 import { describeLead, findTypicalSeed, summariseRuns } from "../lib/runs";
 import { compareWithForecast } from "../components/CashForecast";
@@ -230,4 +230,26 @@ test("the forecast verdict uses the same rounded range the page shows", () => {
   assert.match(compareWithForecast(252000, 180000, 250000), /₹2,000 above the forecast range/);
   assert.match(compareWithForecast(250000, 180000, 250000), /inside the forecast range/);
   assert.match(compareWithForecast(179000, 180000, 250000), /₹1,000 below the forecast range/);
+});
+
+test("a Wait never shows a date before the week it is in", () => {
+  let waits = 0;
+  for (const run of overRuns(100, month(), (r) => r)) {
+    run.weeks.forEach(({ rows }, i) => {
+      for (const { parent, planned } of rows.filter((r) => r.planned.move === "wait")) {
+        waits++;
+        assert.ok(planned.date! >= weekStart(i + 1), `${parent.id}, week ${i + 1}: ${planned.date}`);
+      }
+    });
+  }
+  assert.ok(waits > 0);
+});
+
+test("the demo path still ends at 57% against 43%, with ₹2.16 lakh collected", () => {
+  let state = play(INITIAL_STATE, {
+    type: "edit", id: "p07", edit: { week: 1, move: "split", date: "2026-12-28", firstAmount: 8000 },
+  }, { type: "skip", id: "p01" });
+  for (let i = 0; i < 4; i++) state = play(state, approveAll, runWeek);
+  const { agentPercent, standardPercent, collected } = state.run!;
+  assert.deepEqual([Math.round(agentPercent[3]), Math.round(standardPercent[3]), collected[3]], [57, 43, 216000]);
 });
